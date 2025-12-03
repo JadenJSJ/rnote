@@ -1,0 +1,14 @@
+*.tar.gz
+*.tar.Z
+*.tar.bz2
+*.tar.xz
+*.zip
+
+src/
+pkg/
+
+*.pkg.tar.zst
+*.pkg.tar.xz
+*.pkg.tar.gz
+
+*.log

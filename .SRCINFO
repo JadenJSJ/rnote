@@ -1,5 +1,5 @@
-pkgbase = rnote
-	pkgdesc = A simple drawing application to create handwritten notes
+pkgbase = rnote-tablet-fix
+	pkgdesc = A simple drawing application to create handwritten notes (Patched for GTK/Tablet input issue #7793)
 	pkgver = 0.13.1
 	pkgrel = 1
 	url = https://github.com/flxzt/rnote
@@ -16,8 +16,13 @@ pkgbase = rnote
 	depends = poppler-glib
 	depends = gstreamer
 	depends = alsa-lib
+	provides = rnote=0.13.1
+	conflicts = rnote
+	conflicts = rnote-git
 	options = !lto
-	source = rnote-0.13.1.tar.gz::https://github.com/flxzt/rnote/archive/v0.13.1.tar.gz
+	source = rnote-tablet-fix-0.13.1.tar.gz::https://github.com/flxzt/rnote/archive/v0.13.1.tar.gz
+	source = workaround_gtk_pen_down.patch
 	b2sums = 695ec71c520af6df9f15a25eb857d6ce7bbf82ef0d0de57657b1ecbc53175a8d8750fc5d0d0d05e36bd5425c61e6dcead94f391bc86d50be2c994b32869f6510
+	b2sums = 4ee6091a2b1444de89e6708aed547d37f7efcc19b0f0a34290b5bf1a84016399e3ac023bdb04d9eb676c3fb0c815913c28b24ab3cbdd786dddeaed7f5f2a2569
 
-pkgname = rnote
+pkgname = rnote-tablet-fix
