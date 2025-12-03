@@ -1,0 +1,36 @@
+name: Manual Build Arch Package
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Prepare Build Directory
+        run: |
+          mkdir rnote-tablet-fix
+          # Move the necessary files into the directory
+          mv PKGBUILD .SRCINFO workaround_gtk_pen_down.patch rnote-tablet-fix/
+
+      - name: Build Arch Linux Package
+        uses: 2m/arch-pkgbuild-builder@v1.16
+        with:
+          target: 'pkgbuild'
+          pkgname: 'rnote-tablet-fix'
+
+      - name: Upload to Release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: manual-build
+          name: Manual Build
+          draft: false
+          prerelease: true
+          files: rnote-tablet-fix/*.pkg.tar.zst
